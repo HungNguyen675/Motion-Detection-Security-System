@@ -1,0 +1,24 @@
+1. Functionality - Chức năng (40%)
+Tiêu chí: Code chạy được, giải quyết được bài toán cụ thể.
+Cách ghi điểm: Chương trình của bạn sẽ mở webcam thành công. Khi có người vẫy tay hoặc đi ngang qua, màn hình sẽ vẽ một khung chữ nhật màu đỏ bao quanh vùng chuyển động. Có thể làm thêm một nút "Save" để chụp lại khoảnh khắc đó. Chức năng như vậy là hoàn toàn đáp ứng trọn vẹn yêu cầu 40% này.
+2. Java Best Practices - Chuẩn mực Code Java (20%)
+Tiêu chí: OOP, Clean Code, SOLID, Naming convention, Try-catch.
+Cách ghi điểm: Đây là lỗi mà sinh viên hay mắc phải nhất: vứt tất cả code vào hàm main(). Để đạt điểm tuyệt đối phần này, chúng ta sẽ thiết kế theo chuẩn OOP:
+Tạo class CameraManager: Chuyên lo việc mở camera, đọc frame, bắt lỗi try-catch nếu camera bị ngắt kết nối.
+Tạo class MotionProcessor: Chứa logic của thuật toán. Nhận vào frame ảnh, xử lý trả về kết quả (chỉ làm 1 nhiệm vụ duy nhất - tuân thủ nguyên lý Single Responsibility trong SOLID).
+Đặt tên biến rõ ràng, ví dụ: previousFrame, currentFrame, grayFrame thay vì đặt là mat1, mat2, mat3.
+3. Mathematical Insight - Hiểu biết về Toán học/Lý thuyết (20%)
+Tiêu chí: Hiểu lý thuyết xử lý ảnh của OpenCV (Kernels, Color Spaces).
+Cách ghi điểm: Đề tài Motion Detection là "mỏ vàng" để chém gió về toán học. Trong báo cáo/slide, bạn sẽ giải thích:
+Color Spaces (Không gian màu): Tại sao bước đầu tiên phải chuyển từ ảnh màu (RGB) sang ảnh xám (Grayscale)? Giải thích: Giảm dữ liệu tính toán từ ma trận 3 kênh (Red, Green, Blue) xuống 1 kênh (độ sáng), vì chuyển động thì không phụ thuộc vào màu sắc.
+Kernels & Gaussian Blur: Tại sao phải làm mờ ảnh trước khi xử lý? Giải thích: Sử dụng ma trận tích chập (Convolution matrix/Kernel) để san phẳng các nhiễu hạt (noise) của camera. Nếu không làm mờ, sự thay đổi ánh sáng nhỏ cũng bị nhận diện nhầm là chuyển động.
+Phép trừ ma trận (Absolute Difference): Giải thích công thức toán học |Pixel_Ảnh_mới - Pixel_Ảnh_cũ|.
+Hàm phân ngưỡng (Thresholding): Giải thích đồ thị hàm số của Threshold (nếu giá trị pixel > mức cho phép thì gán = 255 (Trắng), ngược lại gán = 0 (Đen)).
+4. Documentation - Tài liệu & Slide (20%)
+Tiêu chí: Slide trả lời 3WH (Who, What, Why, How) và Code có comment giải thích.
+Cách ghi điểm:
+Who: Hệ thống này dành cho ai? (Hệ thống an ninh gia đình, cửa hàng).
+What: Dự án làm gì? (Theo dõi và báo động khi có chuyển động bất thường).
+Why: Tại sao lại dùng OpenCV mà không dùng AI? Tại sao dùng filter Blur? (Đã trả lời ở phần 3).
+How: Vẽ một sơ đồ khối (Flowchart) quá trình từng bước từ lúc Webcam thu ảnh -> Chuyển Xám -> Làm mờ -> Trừ nền -> Tìm viền.
+Trong code: Thêm comment JavaDoc giải thích lý do dùng từng hàm (Ví dụ: // Áp dụng thuật toán Gaussian Blur với Kernel 5x5 để khử nhiễu môi trường).

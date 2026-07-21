@@ -1,0 +1,20 @@
+# Thư mục build dịch code của IntelliJ / Eclipse / Maven
+/out/
+/target/
+/bin/
+/.idea/
+*.iml
+
+# Các file ảnh chụp báo động sinh ra trong quá trình chạy ứng dụng
+CanhBao_*.jpg
+*.png
+*.log
+
+# File cấu hình riêng của hệ điều hành
+.DS_Store
+Thumbs.db
+
+opencv/
+*.dll
+*.pdb
+*.exe

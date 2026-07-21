@@ -1,0 +1,7 @@
+opencv/ 
+*.dll 
+*.pdb 
+*.exe 
+/out/ 
+/.idea/ 
+*.jpg 
